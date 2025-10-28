@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdTech AI Learning Assistant Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap"></i> EdTech AI Assistant</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nlp-section">NLP Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cv-section">Computer Vision</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#metrics-section">Analytics</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section bg-light py-5">
+        <div class="container text-center">
+            <h1 class="display-4 mb-3">AI-Powered Educational Platform</h1>
+            <p class="lead">Combining Natural Language Processing and Computer Vision for enhanced learning experiences</p>
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                        <h5>Text Generation</h5>
+                        <p>Create educational content and explanations</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-question-circle fa-3x text-success mb-3"></i>
+                        <h5>Q&A System</h5>
+                        <p>Interactive question answering for students</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-eye fa-3x text-warning mb-3"></i>
+                        <h5>Image Analysis</h5>
+                        <p>Classify and analyze educational materials</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-handwriting fa-3x text-info mb-3"></i>
+                        <h5>Handwriting Recognition</h5>
+                        <p>Analyze student handwritten assignments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NLP Services Section -->
+    <section id="nlp-section" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Natural Language Processing Services</h2>
+            
+            <!-- Content Generation Tab -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-pencil-alt"></i> Content Generation</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="content-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Topic</label>
+                                    <input type="text" class="form-control" id="content-topic" placeholder="e.g., Photosynthesis">
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label">Level</label>
+                                        <select class="form-control" id="content-level">
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate" selected>Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Content Type</label>
+                                        <select class="form-control" id="content-type">
+                                            <option value="explanation">Explanation</option>
+                                            <option value="example">Examples</option>
+                                            <option value="quiz">Quiz</option>
+                                            <option value="summary">Summary</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary mt-3">
+                                    <i class="fas fa-magic"></i> Generate Content
+                                </button>
+                            </form>
+                            <div id="content-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Answering -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-question-circle"></i> Ask Questions</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="qa-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Your Question</label>
+                                    <textarea class="form-control" id="question" rows="3" placeholder="Ask any educational question..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Context (Optional)</label>
+                                    <textarea class="form-control" id="context" rows="2" placeholder="Provide additional context if needed..."></textarea>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="use-openai" checked>
+                                    <label class="form-check-label">Use OpenAI (more comprehensive)</label>
+                                </div>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-search"></i> Get Answer
+                                </button>
+                            </form>
+                            <div id="qa-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Summarization -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-compress-alt"></i> Text Summarization</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="summarize-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Text to Summarize</label>
+                                    <textarea class="form-control" id="text-to-summarize" rows="4" 
+                                        placeholder="Paste educational content here to get a summary..."></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label">Max Length</label>
+                                        <input type="number" class="form-control" id="max-length" value="150" min="30" max="300">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Min Length</label>
+                                        <input type="number" class="form-control" id="min-length" value="30" min="10" max="100">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-warning mt-3">
+                                    <i class="fas fa-compress"></i> Summarize
+                                </button>
+                            </form>
+                            <div id="summarize-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Assessment -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-clipboard-check"></i> Assessment</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="assess-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Question</label>
+                                    <input type="text" class="form-control" id="assess-question" 
+                                        placeholder="Enter the question that was asked...">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Student Answer</label>
+                                    <textarea class="form-control" id="student-answer" rows="3" 
+                                        placeholder="Enter the student's response..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Reference Answer (Optional)</label>
+                                    <textarea class="form-control" id="reference-answer" rows="2" 
+                                        placeholder="Provide a reference answer for comparison..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-info">
+                                    <i class="fas fa-check-circle"></i> Assess Response
+                                </button>
+                            </form>
+                            <div id="assess-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Computer Vision Section -->
+    <section id="cv-section" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Computer Vision Services</h2>
+            
+            <div class="row">
+                <!-- Image Classification -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-image"></i> Educational Image Classification</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="classify-form" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label">Upload Image</label>
+                                    <input type="file" class="form-control" id="classify-image" accept="image/*">
+                                    <div class="form-text">Supported: JPG, PNG, WebP (max 10MB)</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Number of Predictions</label>
+                                    <select class="form-control" id="top-k">
+                                        <option value="3">Top 3</option>
+                                        <option value="5" selected>Top 5</option>
+                                        <option value="10">Top 10</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Classify Image
+                                </button>
+                            </form>
+                            <div id="classify-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Handwriting Recognition -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-handwriting"></i> Handwriting Recognition</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="handwriting-form" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label">Upload Handwritten Image</label>
+                                    <input type="file" class="form-control" id="handwriting-image" accept="image/*">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Language</label>
+                                    <select class="form-control" id="language">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-font"></i> Recognize Text
+                                </button>
+                            </form>
+                            <div id="handwriting-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagram Analysis and Text Extraction -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-project-diagram"></i> Diagram Analysis</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="diagram-form" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label">Upload Educational Diagram</label>
+                                    <input type="file" class="form-control" id="diagram-image" accept="image/*">
+                                </div>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="fas fa-chart-line"></i> Analyze Diagram
+                                </button>
+                            </form>
+                            <div id="diagram-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-text-width"></i> Text Extraction</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="extract-form" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label">Upload Image with Text</label>
+                                    <input type="file" class="form-control" id="extract-image" accept="image/*">
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="preprocess" checked>
+                                    <label class="form-check-label">Apply image preprocessing</label>
+                                </div>
+                                <button type="submit" class="btn btn-info">
+                                    <i class="fas fa-extract"></i> Extract Text
+                                </button>
+                            </form>
+                            <div id="extract-result" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics and Analytics Section -->
+    <section id="metrics-section" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">LLMOps Analytics & Monitoring</h2>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="metric-card">
+                        <i class="fas fa-clock text-primary"></i>
+                        <h4 id="avg-response-time">--</h4>
+                        <p>Avg Response Time</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="metric-card">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <h4 id="success-rate">--</h4>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="metric-card">
+                        <i class="fas fa-coins text-warning"></i>
+                        <h4 id="token-usage">--</h4>
+                        <p>Total Tokens Used</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="metric-card">
+                        <i class="fas fa-users text-info"></i>
+                        <h4 id="requests-count">--</h4>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Performance Metrics</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="metricsChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>System Health</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="health-indicator">
+                                <span class="health-label">NLP Services</span>
+                                <span class="badge bg-success" id="nlp-status">Healthy</span>
+                            </div>
+                            <div class="health-indicator">
+                                <span class="health-label">CV Services</span>
+                                <span class="badge bg-success" id="cv-status">Healthy</span>
+                            </div>
+                            <div class="health-indicator">
+                                <span class="health-label">API Gateway</span>
+                                <span class="badge bg-success" id="api-status">Healthy</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary mt-3" onclick="refreshMetrics()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2024 EdTech AI Learning Assistant Platform. Powered by OpenAI, Hugging Face, and Computer Vision APIs.</p>
+            <div class="mt-2">
+                <a href="/metrics" class="text-white me-3">API Metrics</a>
+                <a href="/health" class="text-white me-3">Health Check</a>
+                <a href="https://github.com" class="text-white">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p>Processing your request...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
